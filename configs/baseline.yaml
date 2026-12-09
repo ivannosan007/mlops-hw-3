@@ -1,0 +1,22 @@
+version: "baseline-v1"
+model:
+  provider: "ollama"
+  base_url: "${LLM_BASE_URL}"
+  model_name: "${LLM_MODEL}"
+  temperature: 0.0
+  num_ctx: 16384
+  max_tokens: 800
+  timeout_sec: 45
+  max_retries: 2
+retrieval:
+  embedding_model: "${EMBEDDING_MODEL}"
+  top_k: 4
+  chunk_size: 400
+  chunk_overlap: 60
+  index_version: "idx-v1"
+  rerank: false
+agent:
+  max_steps: 6
+  max_repeated_tool_calls: 2
+  max_input_chars: 24000
+  concurrency_policy: "reject_conflict"
