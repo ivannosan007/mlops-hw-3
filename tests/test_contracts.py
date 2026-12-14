@@ -56,5 +56,4 @@ def test_domain_api_health_if_running():
             data = json.loads(resp.read().decode("utf-8"))
         assert data.get("status") == "ok"
     except URLError:
-        # Допустимо при оффлайн-запуске юнит-тестов без поднятого контейнера
         pass
